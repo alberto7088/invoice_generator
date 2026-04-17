@@ -41,11 +41,25 @@ export function useAuth() {
     if (error) throw error
   }, [])
 
+  const sendPasswordReset = useCallback(async (email) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    })
+    if (error) throw error
+  }, [])
+
+  const updatePassword = useCallback(async (newPassword) => {
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    if (error) throw error
+  }, [])
+
   return {
     session,
     user: session?.user ?? null,
     loading,
     signIn,
     signOut,
+    sendPasswordReset,
+    updatePassword,
   }
 }

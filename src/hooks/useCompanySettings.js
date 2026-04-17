@@ -5,7 +5,7 @@ export function useCompanySettings() {
   const fetchCompanySettings = useCallback(async () => {
     const { data, error } = await supabase
       .from('company_settings')
-      .select('id, name, address, vat_number, email, logo_url')
+      .select('id, name, address, vat_number, email, contact_line, logo_url')
       .limit(1)
       .maybeSingle()
 

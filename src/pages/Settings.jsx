@@ -40,6 +40,7 @@ export default function Settings() {
   const [address, setAddress] = useState('')
   const [vatNumber, setVatNumber] = useState('')
   const [email, setEmail] = useState('')
+  const [contactLine, setContactLine] = useState('')
   const [savingSettings, setSavingSettings] = useState(false)
   const [settingsError, setSettingsError] = useState('')
   const [settingsSaved, setSettingsSaved] = useState(false)
@@ -62,6 +63,7 @@ export default function Settings() {
       setAddress(settings.address ?? '')
       setVatNumber(settings.vat_number ?? '')
       setEmail(settings.email ?? '')
+      setContactLine(settings.contact_line ?? '')
     }
     setBankAccounts(accounts)
   }, [fetchCompanySettings, fetchBankAccounts])
@@ -82,6 +84,7 @@ export default function Settings() {
         address: address.trim() || null,
         vat_number: vatNumber.trim() || null,
         email: email.trim() || null,
+        contact_line: contactLine.trim() || null,
       })
       if (!settingsId) {
         const fresh = await fetchCompanySettings()
@@ -193,6 +196,16 @@ export default function Settings() {
                   onChange={(e) => { setEmail(e.target.value); setSettingsSaved(false) }}
                   placeholder="billing@yourcompany.com"
                 />
+              </div>
+              <div className="space-y-2 sm:col-span-2">
+                <Label htmlFor="co-contact-line">Contact line on invoice</Label>
+                <Input
+                  id="co-contact-line"
+                  value={contactLine}
+                  onChange={(e) => { setContactLine(e.target.value); setSettingsSaved(false) }}
+                  placeholder="e.g. Tel: +44 7700 900123  or  Contact: John Smith"
+                />
+                <p className="text-xs text-zinc-400">Shown as-is under your company name on PDFs. Leave blank to hide.</p>
               </div>
             </div>
 

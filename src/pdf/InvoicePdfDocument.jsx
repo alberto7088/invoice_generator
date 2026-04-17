@@ -198,8 +198,8 @@ export function InvoicePdfDocument({ invoice, company, bankAccounts }) {
             {co.vat_number ? (
               <Text style={styles.companyLine}>VAT / TIN: {co.vat_number}</Text>
             ) : null}
-            {co.email ? (
-              <Text style={styles.companyLine}>Contact: {co.email}</Text>
+            {co.contact_line ? (
+              <Text style={styles.companyLine}>{co.contact_line}</Text>
             ) : null}
           </View>
 
@@ -324,7 +324,9 @@ export function InvoicePdfDocument({ invoice, company, bankAccounts }) {
         )}
 
         <Text style={styles.terms}>
-          Payment to be made within 14 calendar days.
+          {invoice?.due_date
+            ? `Payment due by ${formatIssueDate(invoice.due_date)}.`
+            : 'Payment due within 30 days of invoice date.'}
         </Text>
       </Page>
     </Document>
